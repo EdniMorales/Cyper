@@ -58,24 +58,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const texto = await respuesta.text();
 
-console.log("========== RESPUESTA DEL SERVIDOR ==========");
-console.log("URL:", respuesta.url);
-console.log("HTTP:", respuesta.status);
-console.log("Contenido recibido:", texto);
-console.log("============================================");
+            let resultado;
 
-let resultado;
-
-try {
-    resultado = JSON.parse(texto);
-} catch (error) {
-    console.error("Error al convertir la respuesta a JSON:", error);
-    console.error("Texto original recibido:", texto);
-
-    throw new Error(
-        "PHP devolvió una respuesta que no es JSON. Revisa el contenido recibido en Console."
-    );
-}
+            try {
+                resultado = JSON.parse(texto);
+            } catch (error) {
+                console.error("Error al convertir la respuesta a JSON:", error);
+                throw new Error(
+                    "PHP devolvió una respuesta que no es JSON. Revisa el contenido recibido en Console."
+                );
+            }
 
             if (!respuesta.ok || !resultado.success) {
                 throw new Error(
@@ -116,11 +108,8 @@ try {
                 ];
 
                 columnas.forEach(valor => {
-
                     const celda = document.createElement("td");
-
                     celda.textContent = valor ?? "";
-
                     fila.appendChild(celda);
 
                 });
