@@ -1,17 +1,12 @@
+
 <?php
-
-
-// ======================================================
-// 1. CONFIGURACION
-// ======================================================
 
 header('Content-Type: application/json; charset=utf-8');
 
 require_once __DIR__ . '/../../../../db/connection.php';
 
-
 // ======================================================
-// 2. FUNCION DE CONSULTA
+// 1. FUNCION DE CONSULTA
 // ======================================================
 
 function obtenerVentaGeneral($conexion, $inicio, $fin)
@@ -21,66 +16,32 @@ function obtenerVentaGeneral($conexion, $inicio, $fin)
                 C.Cliente,
                 C.Nombre AS Nombre,
                 SUM(VD.Cantidad * VD.Precio) AS Importe
-
             FROM Venta V
-
             INNER JOIN VentaD VD
                 ON V.ID = VD.ID
-
             INNER JOIN Cte C
                 ON V.Cliente = C.Cliente
-
             WHERE V.FechaEmision >= ?
                 AND V.FechaEmision < DATEADD(DAY, 1, ?)
                 AND V.Estatus = 'CONCLUIDO'
                 AND V.Mov IN ('Factura', 'Remision NF')
-
             GROUP BY
                 C.Ruta,
                 C.Cliente,
                 C.Nombre
-
             ORDER BY
                 C.Ruta,
                 Importe DESC";
 
-    $parametros = [$inicio, $fin];
+    $consulta = $conexion->prepare($sql);
 
-    $resultado = sqlsrv_query(
-        $conexion,
-        $sql,
-        $parametros
-    );
+    $consulta->execute([$inicio, $fin]);
 
-    if ($resultado === false) {
-        throw new Exception(
-            print_r(sqlsrv_errors(), true)
-        );
-    }
-
-    $ventas = [];
-
-    while ($fila = sqlsrv_fetch_array(
-        $resultado,
-        SQLSRV_FETCH_ASSOC
-    )) {
-
-        $ventas[] = [
-            'Ruta' => $fila['Ruta'],
-            'Cliente' => $fila['Cliente'],
-            'Nombre' => $fila['Nombre'],
-            'Importe' => (float)$fila['Importe']
-        ];
-    }
-
-    sqlsrv_free_stmt($resultado);
-
-    return $ventas;
+    return $consulta->fetchAll(PDO::FETCH_ASSOC);
 }
 
-
 // ======================================================
-// 3. VALIDAR METODO
+// 2. VALIDAR METODO
 // ======================================================
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -95,9 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-
 // ======================================================
-// 4. RECIBIR DATOS
+// 3. PROCESAR SOLICITUD
 // ======================================================
 
 try {
@@ -118,8 +78,6 @@ try {
         throw new Exception('Debes seleccionar ambas fechas.');
     }
 
-    // Validar formato de fechas
-
     $fechaInicio = DateTime::createFromFormat('!Y-m-d', $inicio);
     $fechaFin = DateTime::createFromFormat('!Y-m-d', $fin);
 
@@ -133,24 +91,21 @@ try {
     }
 
     if ($inicio > $fin) {
-        throw new Exception('Periodo de fechas incorrecto.');
+        throw new Exception('El periodo de fechas es incorrecto.');
     }
 
-
     // ==================================================
-    // 5. VALIDAR CONEXION
+    // 4. CONECTAR A SQL SERVER
     // ==================================================
 
-    if (
-        !isset($connectSQLServer) ||
-        $connectSQLServer === false
-    ) {
-        throw new Exception('No existe conexión con SQL Server.');
+    $connectSQLServer = Database::connectSQLServer();
+
+    if (!$connectSQLServer instanceof PDO) {
+        throw new Exception('No se pudo establecer la conexión PDO.');
     }
 
-
     // ==================================================
-    // 6. EJECUTAR CONSULTA
+    // 5. EJECUTAR CONSULTA
     // ==================================================
 
     $ventas = obtenerVentaGeneral(
@@ -159,9 +114,8 @@ try {
         $fin
     );
 
-
     // ==================================================
-    // 7. RESPUESTA JSON
+    // 6. RESPUESTA
     // ==================================================
 
     echo json_encode([
@@ -180,6 +134,6 @@ try {
         'success' => false,
         'error' => $e->getMessage()
     ], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
-
 }
 ?>
+
