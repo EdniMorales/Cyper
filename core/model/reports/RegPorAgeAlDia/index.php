@@ -5,9 +5,15 @@ ini_set('display_errors', 1);
 
 require __DIR__ . '/../../../../db/connection.php';
 
+// Agregar encabezado de tipo de contenido para JSON
+header('Content-Type: application/json; charset=utf-8');
+
 try {
     // Crear la conexion
     $conn = Database::connectSQLServer();
+
+    // Opciones de json
+    $jsonOptions = JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE;
 
     function Datos($conn, $date){
         $Query = <<<SQL
@@ -31,6 +37,7 @@ try {
                 $data[] = $row;
             }
         }*/
+        //echo json_encode(["mensaje" => "PHP está ejecutando correctamente"]);
         
         return $data;
     }
@@ -41,24 +48,19 @@ try {
         
         if ($action == 'getRegPorAgeAlDia' && isset($_GET['date'])) {
             $data = Datos($conn, $_GET['date']);
-            echo json_encode(["mensaje" => "PHP está ejecutando correctamente"]);
-            exit;
         } elseif ($action == 'getAll') {
             $data = [];
         } else {
             $data = ["error" => "Acción no válida"];
         }
 
-        // Agregar encabezado de tipo de contenido para JSON
-        header('Content-Type: application/json');
-
         // Comprobar si los datos están vacíos
         if (empty($data)) {
             // Si no hay datos, devolver un mensaje adecuado
-            echo json_encode(["error" => "No hay datos disponibles."], JSON_UNESCAPED_UNICODE);
+            echo json_encode(["error" => "No hay datos disponibles."], $jsonOptions);
         } else {
             // Devolver los datos en formato JSON
-            echo json_encode($data, JSON_UNESCAPED_UNICODE);
+            echo json_encode($data, $jsonOptions);
         }
     }
 
@@ -71,7 +73,7 @@ try {
     echo json_encode([
         "error" => "Error en SQL Server",
         "detalle" => $e->getMessage()
-    ], JSON_UNESCAPED_UNICODE);
+    ], $jsonOptions);
 
 }
 ?>
