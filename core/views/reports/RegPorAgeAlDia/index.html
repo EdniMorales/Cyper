@@ -8,7 +8,74 @@
         <title>Reporteador Pilarica</title>
     </head>
     <body>
-        <h1>Regresos Por Agente Al Dia</h1>
-        <p>Este es el contenido visible de la página.</p>
+        <header class="report-header">
+            <h1>Regresos Por Agente Al Día</h1>
+            <p>Consulta de pedidos por agente y fecha de emisión.</p>
+        </header>
+
+        <!-- Filtros de consulta -->
+        <section class="filters">
+            <form id="formReporte">
+                <div class="filter-group">
+                    <label for="fecha">Fecha de emisión</label>
+                    <input
+                        type="date"
+                        id="fecha"
+                        name="date"
+                        required
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label for="agente">Agente</label>
+                    <input
+                        type="text"
+                        id="agente"
+                        name="agente"
+                        placeholder="Ej. AG-0017"
+                        required
+                    >
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" id="btnConsultar">
+                        Consultar
+                    </button>
+
+                    <button type="reset" id="btnLimpiar">
+                        Limpiar
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Mensajes de estado -->
+        <section id="estadoConsulta" aria-live="polite"></section>
+
+        <!-- Resultados -->
+        <section class="results">
+
+            <div class="results-header">
+                <h2>Resultados</h2>
+                <span id="totalRegistros">0 registros</span>
+            </div>
+            <div class="table-container">
+                <table id="tablaResultados">
+                    <thead>
+                        <tr>
+                            <th>Los resultados aparecerán aquí</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Realiza una consulta para visualizar los datos.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </body>
+
+    <script src="./core/controllers/reports/RegPorAgeAlDia/index.js" defer></script>
 </html>

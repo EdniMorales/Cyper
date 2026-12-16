@@ -15,30 +15,23 @@ try {
     // Opciones de json
     $jsonOptions = JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE;
 
-    function Datos($conn, $date){
+    function Datos($conn, $date, $agente){
         $Query = <<<SQL
             SELECT *
             FROM Venta v
-            WHERE v.Agente = 'AG-0017'
+            WHERE v.Agente = :agente
             AND V.FechaEmision = :date
             AND v.Mov = 'Pedido'
             --AND v.Estatus ='PENDIENTE'
         SQL; //:date
 
         $stmt = $conn->prepare($Query);
-        $stmt->bindValue(':date', $date, PDO::PARAM_STR); //bind_param("i", $date);  // "i" significa un parámetro entero
+        $stmt->bindValue(':date', $date, PDO::PARAM_STR); // significa un parámetro
+        $stmt->bindValue(':agente', $agente, PDO::PARAM_STR);
         $stmt->execute();
-        //$result = $stmt->get_result();
+
         $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        
-        /* $data = array();
-        if ($result->num_rows > 0) {
-            while ($row = $result->fetch_assoc()) {
-                $data[] = $row;
-            }
-        }*/
-        //echo json_encode(["mensaje" => "PHP está ejecutando correctamente"]);
-        
+
         return $data;
     }
 
@@ -46,8 +39,8 @@ try {
     if (isset($_GET['action'])) {
         $action = $_GET['action'];
         
-        if ($action == 'getRegPorAgeAlDia' && isset($_GET['date'])) {
-            $data = Datos($conn, $_GET['date']);
+        if ($action == 'getRegPorAgeAlDia' && isset($_GET['date']) && isset($_GET['agente'])) {
+            $data = Datos($conn, $_GET['date'], $_GET['agente']);
         } elseif ($action == 'getAll') {
             $data = [];
         } else {

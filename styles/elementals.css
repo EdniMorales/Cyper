@@ -233,3 +233,128 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
     cursor: pointer;
     filter: invert(0.2);
 }
+
+/* 
+    C A M P O S
+*/
+
+/* CAMPOS DE TEXTO */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="url"] {
+    font-family: 'Lucida Sans Unicode';
+    background-color: var(--blanco);
+    color: var(--negro);
+    padding: 0.8rem;
+    margin: 0.5rem;
+    border: 2px solid var(--negro);
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+input[type="text"]:hover,
+input[type="password"]:hover,
+input[type="email"]:hover,
+input[type="number"]:hover,
+input[type="search"]:hover,
+input[type="tel"]:hover,
+input[type="url"]:hover {
+    border-color: var(--azul);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="search"]:focus,
+input[type="tel"]:focus,
+input[type="url"]:focus {
+    outline: none;
+    border-color: var(--azulOscuro);
+    box-shadow: 0 0 5px var(--azul);
+}
+
+input[type="text"]::placeholder,
+input[type="password"]::placeholder,
+input[type="email"]::placeholder,
+input[type="number"]::placeholder,
+input[type="search"]::placeholder,
+input[type="tel"]::placeholder,
+input[type="url"]::placeholder {
+    color: var(--gris);
+    opacity: 0.8;
+}
+
+/* ESTADO DESHABILITADO DE LOS CAMPOS */
+input[type="text"]:disabled,
+input[type="password"]:disabled,
+input[type="email"]:disabled,
+input[type="number"]:disabled,
+input[type="search"]:disabled,
+input[type="tel"]:disabled,
+input[type="url"]:disabled,
+input[type="date"]:disabled,
+input[type="datetime-local"]:disabled,
+input[type="month"]:disabled,
+input[type="time"]:disabled,
+input[type="week"]:disabled {
+    background-color: rgb(235, 235, 235);
+    color: var(--gris);
+    border-color: var(--gris);
+    cursor: not-allowed;
+}
+
+/* SELECTOR DE COLOR */
+input[type="color"] {
+    width: 3.5rem;
+    height: 3rem;
+    margin: 0.5rem;
+    padding: 0.25rem;
+    background-color: var(--blanco);
+    border: 2px solid var(--negro);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* CONTROL DESLIZANTE */
+input[type="range"] {
+    accent-color: var(--azul);
+    cursor: pointer;
+}
+
+/* ARCHIVO: ESTILO DEL CAMPO Y DEL BOTÓN */
+input[type="file"] {
+    font-family: 'Lucida Sans Unicode';
+    color: var(--negro);
+    margin: 0.5rem;
+}
+
+input[type="file"]::file-selector-button {
+    transition: 0.2s;
+}
+
+/* CHECKBOX Y RADIO */
+input[type="checkbox"],
+input[type="radio"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    vertical-align: middle;
+}
+
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible,
+input[type="range"]:focus-visible,
+input[type="color"]:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 3px;
+}
+
+/* INPUT DE IMAGEN */
+input[type="image"] {
+    max-width: 100%;
+    cursor: pointer;
+}
