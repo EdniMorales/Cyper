@@ -17,12 +17,37 @@ try {
 
     function Datos($conn, $date, $agente){
         $Query = <<<SQL
-            SELECT *
-            FROM Venta v
-            WHERE v.Agente = :agente
-            AND V.FechaEmision = :date
-            AND v.Mov = 'Pedido'
-            --AND v.Estatus ='PENDIENTE'
+            select
+            a.Agente,
+            A.Nombre as NOMBRE,VP.MovID AS PEDIDO,
+            VD.Articulo AS CLAVE,
+            Ar.Descripcion1 AS PRODUCTO,
+            ROUND(SUM(CAST(VD.CantidadRegreso as DECIMAL)),2) AS TotalPZ,
+            ROUND(SUM(VD.KilosRegreso),2) AS TotalKG,
+            VP.Camara,
+            VP.Vehiculo
+            
+            from Venta VP
+
+            left join Cte C on VP.Cliente = C.Cliente
+            LEFT JOIN CteEnviarA CE  ON VP.Cliente = CE.Cliente  AND VP.EnviarA = CE.ID
+            LEFT JOIN VentaD VD on VP.ID = VD.ID
+            INNER JOIN Art Ar ON VD.Articulo = Ar.Articulo
+            left join Agente A on VP.Agente = A.Agente
+            
+            Where VP.Estatus in ('Pendiente','Concluido') AND  VP.FechaRequerida  = :date
+            and VD.CantidadRegreso >=1
+            AND VP.Agente = :agente
+
+            GROUP BY
+            A.Agente ,
+                    A.Nombre,
+                    VD.Articulo,
+                    Ar.Descripcion1
+                ,VP.Mov,VP.MovID, VP.Vehiculo ,VP.Camara
+
+            ORDER BY VP.MovID,
+            A.Nombre , TotalPZ desc,TotalKG desc
         SQL; //:date
 
         $stmt = $conn->prepare($Query);
