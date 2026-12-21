@@ -1,14 +1,138 @@
+
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="./styles/elementals.css">
-        <link rel="icon" href="./assets/report.ico" type="image/x-icon">
-        <title>Reporteador Pilarica</title>
-    </head>
-    <body>
-        <h1>Entradas Y Salidas Por Almacen</h1>
-        <p>Este es el contenido visible de la página.</p>
-    </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./styles/elementals.css">
+    <link rel="stylesheet" href="./styles/reports/EntYSalPorAlm_Styles.css">
+    <link rel="icon" href="./assets/report.ico" type="image/x-icon">
+
+    <title>Entradas y Salidas por Almacén | Pilarica</title>
+</head>
+
+<body>
+
+    <header class="report-header">
+        <h1>Entradas y Salidas por Almacén</h1>
+        <p>Consulta de movimientos de inventario por almacén, fechas, artículo y usuario.</p>
+    </header>
+
+    <!-- Filtros de consulta -->
+    <section class="filters">
+
+        <form id="formReporte">
+
+            <div class="filter-group">
+                <label for="tipoMovimiento">Tipo de movimiento</label>
+                <select id="tipoMovimiento" name="action" required>
+                    <option value="getEntPorAlm">Entradas</option>
+                    <option value="getSalPorAlm">Salidas</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="fechaInicio">Fecha inicial</label>
+                <input
+                    type="date"
+                    id="fechaInicio"
+                    name="Inicio"
+                    required
+                >
+            </div>
+
+            <div class="filter-group">
+                <label for="fechaFinal">Fecha final</label>
+                <input
+                    type="date"
+                    id="fechaFinal"
+                    name="Final"
+                    required
+                >
+            </div>
+
+            <div class="filter-group">
+                <label for="almacen">Almacén</label>
+                <input
+                    type="text"
+                    id="almacen"
+                    name="Almacen"
+                    placeholder="Ej. ALM-001"
+                    required
+                >
+            </div>
+
+            <div class="filter-group">
+                <label for="articulo">Artículo</label>
+                <input
+                    type="text"
+                    id="articulo"
+                    name="Articulo"
+                    placeholder="Código o descripción del artículo"
+                >
+            </div>
+
+            <div class="filter-group">
+                <label for="usuario">Usuario</label>
+                <input
+                    type="text"
+                    id="usuario"
+                    name="Usuario"
+                    placeholder="Usuario que realizó el movimiento"
+                >
+            </div>
+
+            <div class="filter-actions">
+
+                <button type="submit" id="btnConsultar">
+                    Consultar
+                </button>
+
+                <button type="reset" id="btnLimpiar">
+                    Limpiar
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Mensajes de estado -->
+    <section id="estadoConsulta" aria-live="polite"></section>
+
+    <!-- Resultados -->
+    <section class="results">
+
+        <div class="results-header">
+            <h2>Resultados</h2>
+            <span id="totalRegistros">0 registros</span>
+        </div>
+
+        <div class="table-container">
+
+            <table id="tablaResultados">
+
+                <thead>
+                    <tr>
+                        <th>Los resultados aparecerán aquí</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Realiza una consulta para visualizar los movimientos.</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <script src="./core/controllers/reports/EntYSalPorAlm/index.js" defer></script>
+
+</body>
 </html>

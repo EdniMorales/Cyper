@@ -1,0 +1,25 @@
+#estadoConsulta {
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.estado-info {
+    color: #2563eb;
+}
+
+.estado-success {
+    color: #16a34a;
+}
+
+.estado-warning {
+    color: #d97706;
+}
+
+.estado-error {
+    color: #dc2626;
+}
+
+#btnConsultar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
