@@ -44,14 +44,18 @@ try {
         LEFT JOIN [LAPILARICA].[dbo].[Art] AR
             ON D.Articulo = AR.Articulo
 
-        WHERE A1.Almacen = :Almacen
-        AND I.Mov IN ('IngresoProducto', 'Entrada Diversa')
+        WHERE (
+            (I.Mov IN ('IngresoProducto', 'Entrada Diversa') AND I.Almacen = :AlmacenO)
+            OR
+            (I.Mov = 'Transferencia' AND I.AlmacenDestino = :AlmacenD)
+        )
         AND I.FechaEmision BETWEEN :FInicio AND :FFinal
         SQL;
         
         // Parámetros obligatorios
         $params = [
-            ':Almacen' => $Almacen,
+            ':AlmacenO' => $Almacen,
+            ':AlmacenD' => $Almacen,
             ':FInicio' => $FInicio,
             ':FFinal'  => $FFinal
         ];
@@ -107,7 +111,7 @@ try {
             ON D.Articulo = AR.Articulo
 
         WHERE A1.Almacen = :Almacen
-        AND I.Mov IN ('Transferencia', 'Salida Diversa')
+        AND I.Mov IN ('Transferencia', 'Salida Diversa', 'AsgnarProducto')
         AND I.FechaEmision BETWEEN :FInicio AND :FFinal
         SQL;
 

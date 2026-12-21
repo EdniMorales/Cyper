@@ -358,3 +358,78 @@ input[type="image"] {
     max-width: 100%;
     cursor: pointer;
 }
+
+
+/*
+=====================================================
+SELECTORES (SELECT)
+=====================================================
+*/
+
+/* SELECT NORMAL */
+select {
+    font-family: 'Lucida Sans Unicode';
+    background-color: var(--blanco);
+    color: var(--negro);
+    padding: 0.8rem;
+    margin: 0.5rem;
+    border: 2px solid var(--negro);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* AL PASAR EL RATÓN */
+select:hover {
+    border-color: var(--azul);
+    background-color: rgb(245, 245, 245);
+}
+
+/* AL SELECCIONAR */
+select:focus {
+    outline: none;
+    border-color: var(--azulOscuro);
+    box-shadow: 0 0 5px var(--azul);
+}
+
+/* OPCIONES */
+select option {
+    font-family: 'Lucida Sans Unicode';
+    background-color: var(--blanco);
+    color: var(--negro);
+    padding: 0.5rem;
+}
+
+/* OPCIÓN SELECCIONADA */
+select option:checked {
+    background-color: var(--azul);
+    color: var(--blanco);
+}
+
+/* SELECT DESHABILITADO */
+select:disabled {
+    background-color: rgb(235, 235, 235);
+    color: var(--gris);
+    border-color: var(--gris);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* SELECT CON MÚLTIPLES OPCIONES */
+select[multiple] {
+    min-width: 12rem;
+    min-height: 8rem;
+    cursor: pointer;
+}
+
+/* SELECT CON TAMAÑO DEFINIDO */
+select[size] {
+    min-width: 12rem;
+    cursor: pointer;
+}
+
+/* ACCESIBILIDAD: NAVEGACIÓN CON TECLADO */
+select:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 3px;
+}
