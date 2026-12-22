@@ -40,7 +40,7 @@ try {
                     A.Nombre,
                     VD.Articulo,
                     Ar.Descripcion1
-                --  ,VP.Mov,VP.MovID, VP.Vehiculo ,VP.Camara       
+                --  ,VP.Mov,VP.MovID, VP.Vehiculo ,VP.Camara
             ORDER BY --V.Mov,
             A.Nombre , TotalCantidad desc,TotalKG desc
         SQL;
