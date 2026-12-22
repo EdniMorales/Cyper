@@ -15,7 +15,7 @@ try {
     // Opciones de json
     $jsonOptions = JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE;
 
-    function Datos($conn, $dateI, $dateF, $agente){
+    function Datos($conn, $dateI, $dateF){
         $Query = <<<SQL
             select 
             a.Agente ,
@@ -48,7 +48,6 @@ try {
         $stmt = $conn->prepare($Query);
         $stmt->bindParam(':dateI', $dateI, PDO::PARAM_STR); // Significa un parametro
         $stmt->bindParam(':dateF', $dateF, PDO::PARAM_STR);
-        $stmt->bindParam(':agente', $agente, PDO::PARAM_STR);
         $stmt->execute();
 
         $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -59,8 +58,8 @@ try {
     if (isset($_GET['action'])) {
         $action = $_GET['action'];
 
-        if ($action == 'getRegPorAgeALaSem' && isset($_GET['Inicio']) && isset($_GET['Final']) && isset($_GET['Agente'])) {
-            $data = Datos($conn, $_GET['Inicio'], $_GET['Final'], $_GET['Agente']);
+        if ($action == 'getRegPorAgeALaSem' && isset($_GET['Inicio']) && isset($_GET['Final'])) {
+            $data = Datos($conn, $_GET['Inicio'], $_GET['Final']);
         } elseif ($action == 'getAll') {
             $data = [];
         } else {
